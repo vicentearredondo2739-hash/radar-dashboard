@@ -1,0 +1,16 @@
+{
+  "name": "radar-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live attack dashboard built on the Cloudflare Radar API",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute radar-history --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute radar-history --local --file=schema.sql",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

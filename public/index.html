@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attack Radar — live attack map</title>
+  <meta name="description" content="Live dashboard of web (L7) and network (L3) attacks by country, built on the Cloudflare Radar API." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse" aria-hidden="true"></span>
+      <h1>Attack Radar</h1>
+      <span class="sub">live attacks by country</span>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Attack layer">
+        <button data-layer="layer7" class="active" title="HTTP / application-layer attacks">Layer 7 · Web</button>
+        <button data-layer="layer3" title="Network-layer DDoS">Layer 3 · DDoS</button>
+      </div>
+      <div class="seg" role="group" aria-label="Direction">
+        <button data-direction="target" class="active">Targets</button>
+        <button data-direction="origin">Origins</button>
+      </div>
+      <div class="status" id="status">Loading…</div>
+    </div>
+  </header>
+
+  <section id="spikes" class="spikes" aria-live="polite" hidden></section>
+  <section id="error" class="error" hidden></section>
+
+  <main class="grid">
+    <section class="card map-card">
+      <div class="card-head">
+        <h2 id="map-title">Share of attacks by target country</h2>
+        <span class="muted" id="map-hour"></span>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Attack volume · last 24h</h2>
+        <span class="muted" title="Radar normalizes this series: 100 = busiest hour of the window">normalized</span>
+      </div>
+      <div class="chart-box"><canvas id="ts-chart"></canvas></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="types-title">By attack type</h2>
+        <span class="muted">last hour</span>
+      </div>
+      <ul id="types" class="bars"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="top-title">Top countries</h2>
+        <span class="muted">click to see trend</span>
+      </div>
+      <table class="top">
+        <thead><tr><th>#</th><th>Country</th><th class="num">Share</th></tr></thead>
+        <tbody id="top"></tbody>
+      </table>
+    </section>
+
+    <section class="card trend-card">
+      <div class="card-head">
+        <h2 id="trend-title">Trend</h2>
+        <div class="seg small" role="group" aria-label="Trend range">
+          <button data-days="1">24h</button>
+          <button data-days="7" class="active">7d</button>
+          <button data-days="30">30d</button>
+        </div>
+      </div>
+      <p class="muted" id="trend-note">History collected by this dashboard every 15 minutes — Radar itself doesn't keep this per-country view.</p>
+      <div class="chart-box"><canvas id="trend-chart"></canvas></div>
+    </section>
+  </main>
+
+  <footer>
+    Data: <a href="https://radar.cloudflare.com" target="_blank" rel="noopener">Cloudflare Radar</a> (CC BY-NC 4.0).
+    Shares are % of all attacks Cloudflare mitigated in that hour, not absolute counts.
+    <span id="history"></span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

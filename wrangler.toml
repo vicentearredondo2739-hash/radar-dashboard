@@ -1,0 +1,22 @@
+name = "radar-dashboard"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Static frontend (public/index.html, app.js, style.css).
+# Files that exist are served directly; everything else (/api/*) reaches the Worker.
+[assets]
+directory = "./public"
+
+# History store. Replace database_id with the id printed by:
+#   npx wrangler d1 create radar-history
+[[d1_databases]]
+binding = "DB"
+database_name = "radar-history"
+database_id = "6f1aefb1-f9ab-4855-8446-dee4eb63edfb"
+
+# Collect a fresh snapshot from Cloudflare Radar every 15 minutes.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
