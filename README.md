@@ -1,5 +1,8 @@
 # Attack Radar — a live attack dashboard on the Cloudflare Radar API
 
+<img width="2940" height="1406" alt="image" src="https://github.com/user-attachments/assets/e1dd9a7d-def6-4991-9b69-e3b12ecdfa01" />
+
+
 **Live demo:** https://radar-dashboard.vicentearredondo2739.workers.dev
 
 A self-hosted take on [Cloudflare Radar](https://radar.cloudflare.com/)'s attack pages:
